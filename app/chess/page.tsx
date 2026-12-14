@@ -54,13 +54,13 @@ export default function Page() {
     const refreshHref = `${apiBase}/api/chess/refresh?user=${encodeURIComponent(user)}`;
     return (
       <div className="max-w-4xl mx-auto px-4 py-8">
-        <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+        <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6 dark:bg-(--surface) dark:border-(--border)">
           <h1 className="text-xl font-semibold mb-2">Chess — Country Record</h1>
-          <p className="text-gray-600 mb-4">
+          <p className="text-gray-600 mb-4 dark:text-(--body-text)">
             Could not load chess data: {error}
           </p>
-          <p className="text-gray-600">
-            Try <a className="text-blue-600 hover:underline" href={refreshHref}>refreshing the dataset</a> and then reload this page.
+          <p className="text-gray-600 dark:text-(--body-text)">
+            Try <a className="text-blue-600 hover:underline dark:text-blue-300" href={refreshHref}>refreshing the dataset</a> and then reload this page.
           </p>
         </div>
       </div>
@@ -73,9 +73,9 @@ export default function Page() {
   );
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+      <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6 dark:bg-(--surface) dark:border-(--border)">
         <h1 className="text-xl font-semibold mb-2">Chess — Country Record</h1>
-        <p className="text-gray-600 mb-6">
+        <p className="text-gray-600 mb-6 dark:text-(--body-text)">
           Aggregated score of my games on Chess.com by opponent country. Positive bars mean a net positive score; negative bars mean net losses.
         </p>
         <CountryRecordChart data={record.data} user={record.user} updatedAt={record.updatedAt} />

@@ -3,7 +3,42 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --color-foreground: var(--foreground);
+  --surface: #fff;
+  --section: #e5e7eb;
+  --subtle: #f9fafb;
+  --badge: #f3f4f6;
+  --border: #e5e7eb;
+  --heading: #1f2937;
+  --strong: #111827;
+  --body-text: #374151;
+  --muted: #6b7280;
+  --accent: #d4b200;
+  --accent-hover: #b89c00;
+  --tag: #fff8e1;
+  --tag-hover: #f5e7b2;
+  --error: #dc2626;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #15171b;
+    --foreground: #edeef1;
+    --surface: #22252b;
+    --section: #101216;
+    --subtle: #292d34;
+    --badge: #343840;
+    --border: #3b404a;
+    --heading: #f5f6f8;
+    --strong: #fafafa;
+    --body-text: #d0d4db;
+    --muted: #bac0cb;
+    --accent: #f0cc50;
+    --accent-hover: #ffe295;
+    --tag: #393221;
+    --tag-hover: #4a3f23;
+    --error: #ff9898;
+  }
 }
 
 @theme inline {

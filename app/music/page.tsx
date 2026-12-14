@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ReactECharts from 'echarts-for-react';
+import { useSystemDarkMode } from '@/lib/useSystemDarkMode';
 
 type SampleSource = {
   url?: string;
@@ -51,6 +52,7 @@ function minmaxWaveform(data: Float32Array, k: number): number[] {
 }
 
 export default function MusicPage() {
+  const dark = useSystemDarkMode();
   const defaultUrl = useMemo(() => '/PianoSonata11.wav', []);
   const [file, setFile] = useState<File | null>(null);
   const [k, setK] = useState<number>(512);
@@ -186,6 +188,7 @@ export default function MusicPage() {
   }, [samples]);
 
   const option = useMemo(() => {
+    const waveformColor = dark ? '#f0cc50' : '#334155';
     const peaks = samples ?? [];
     const indices = peaks.map((_, i) => i);
     const candleData = peaks.map((y, i) => (
@@ -194,8 +197,15 @@ export default function MusicPage() {
         : { value: [0, 0, 0, 0], itemStyle: { color: 'rgba(0,0,0,0)', color0: 'rgba(0,0,0,0)', borderColor: 'rgba(0,0,0,0)', borderColor0: 'rgba(0,0,0,0)' } }
     ));
     return {
-      title: { text: 'Music waveform (min–max mirrored)' },
-      tooltip: { trigger: 'axis' },
+      backgroundColor: 'transparent',
+      media: [
+        { query: { maxWidth: 350 }, option: { title: { text: 'Music waveform' } } },
+        { option: { title: { text: 'Music waveform (min–max mirrored)' } } },
+      ],
+      tooltip: {
+        trigger: 'axis',
+        ...(dark && { backgroundColor: '#22252b', borderColor: '#545a65', textStyle: { color: '#edeef1' } }),
+      },
       xAxis: { type: 'category', data: indices },
       yAxis: { type: 'value', min: -1, max: 1 },
       series: [
@@ -205,46 +215,46 @@ export default function MusicPage() {
           data: candleData,
           barWidth: 1,
           itemStyle: {
-            color: '#334155',
-            color0: '#334155',
-            borderColor: '#334155',
-            borderColor0: '#334155',
+            color: waveformColor,
+            color0: waveformColor,
+            borderColor: waveformColor,
+            borderColor0: waveformColor,
           },
           animation: false,
         },
       ],
       grid: { left: 40, right: 20, top: 40, bottom: 40 },
     } as const;
-  }, [samples, visibleCount]);
+  }, [samples, visibleCount, dark]);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+      <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6 dark:bg-(--surface) dark:border-(--border)">
         <h1 className="text-xl font-semibold mb-4">Music — Waveform Sampling</h1>
-        <p className="text-gray-600 mb-6">
+        <p className="text-gray-600 mb-6 dark:text-(--body-text)">
           Choose an audio file or use the default selection. Enter k to set the number of groups. The waveform will reveal as the audio plays.
         </p>
 
         <div className="space-y-4 mb-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Audio source</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1 dark:text-(--body-text)">Audio source</label>
             <div className="flex items-center gap-3">
               <input
                 type="file"
                 accept="audio/*"
                 onChange={(e) => setFile(e.target.files && e.target.files[0] ? e.target.files[0] : null)}
-                className="block w-full text-sm text-gray-900 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100"
+                className="block min-w-0 w-full text-sm text-gray-900 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 dark:text-(--strong) dark:file:bg-(--badge) dark:file:text-(--body-text) dark:hover:file:bg-gray-600"
               />
               <button
                 type="button"
-                className="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 border"
+                className="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 border dark:text-(--body-text) dark:hover:text-white dark:hover:bg-(--badge) dark:border-gray-500"
                 onClick={() => setFile(null)}
                 title="Use default audio"
               >
                 Use default
               </button>
             </div>
-            <p className="text-xs text-gray-500 mt-1">Default: {defaultUrl}</p>
+            <p className="text-xs text-gray-500 mt-1 dark:text-(--muted)">Default: {defaultUrl}</p>
           </div>
 
           <div>
@@ -252,7 +262,7 @@ export default function MusicPage() {
           </div>
 
           <div>
-            <label htmlFor="k-input" className="block text-sm font-medium text-gray-700 mb-1">k (number of samples)</label>
+            <label htmlFor="k-input" className="block text-sm font-medium text-gray-700 mb-1 dark:text-(--body-text)">k (number of samples)</label>
             <input
               id="k-input"
               type="number"
@@ -260,18 +270,18 @@ export default function MusicPage() {
               step={1}
               value={k}
               onChange={(e) => setK(parseInt(e.target.value || '0', 10))}
-              className="w-40 border border-gray-300 rounded-md px-3 py-2 text-sm"
+              className="w-40 border border-gray-300 rounded-md px-3 py-2 text-sm dark:border-gray-500"
             />
           </div>
         </div>
 
         {error && (
-          <div className="text-red-600 text-sm mb-4">{error}</div>
+          <div className="text-red-600 text-sm mb-4 dark:text-(--error)">{error}</div>
         )}
 
         {samples && samples.length > 0 && (
           <div className="h-64">
-            <ReactECharts option={option} style={{ height: 256 }} />
+            <ReactECharts theme={dark ? 'dark' : undefined} option={option} style={{ height: 256 }} />
           </div>
         )}
       </div>

@@ -23,7 +23,7 @@
 }
 
 .card {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border);
   padding: 1.5rem;
   border-radius: 0.5rem;
   box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
@@ -40,22 +40,22 @@
 }
 
 .cardLink {
-  color: #d4b200;
+  color: var(--accent);
   text-decoration: underline;
   transition: color 0.2s ease;
 }
 .cardLink:hover {
-  color: #b89c00;
+  color: var(--accent-hover);
 }
 
 .date {
-  color: #6b7280;
+  color: var(--muted);
   font-size: 0.875rem;
   margin-bottom: 0.75rem;
 }
 
 .description {
-  color: #374151;
+  color: var(--body-text);
 }
 
 .readMoreWrap {
@@ -63,18 +63,24 @@
 }
 
 .readMore {
-  color: #d4b200;
+  color: var(--accent);
   font-weight: 500;
   transition: color 0.2s ease;
 }
 .readMore:hover {
-  color: #b89c00;
+  color: var(--accent-hover);
 }
 
 .empty {
-  color: #374151;
+  color: var(--body-text);
 }
 
 .error {
-  color: #dc2626;
-} 
+  color: var(--error);
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    background-color: var(--surface);
+  }
+}

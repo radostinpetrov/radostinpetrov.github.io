@@ -11,14 +11,14 @@
 }
 
 .backLink {
-  color: #d4b200;
+  color: var(--accent);
   margin-bottom: 16px;
   display: inline-block;
   transition: color 0.2s ease;
 }
 
 .backLink:hover {
-  color: #b89c00;
+  color: var(--accent-hover);
 }
 
 .title {
@@ -28,7 +28,7 @@
 }
 
 .date {
-  color: #6b7280;
+  color: var(--muted);
 }
 
 .errorContainer {
@@ -48,17 +48,17 @@
 }
 
 .errorLink {
-  color: #d4b200;
+  color: var(--accent);
   transition: color 0.2s ease;
 }
 
 .errorLink:hover {
-  color: #b89c00;
+  color: var(--accent-hover);
 }
 
 /* Markdown Content Styling */
 .prose {
-  color: #374151;
+  color: var(--body-text);
   max-width: none;
   font-size: 16px;
   line-height: 1.8;
@@ -70,7 +70,7 @@
   line-height: 1.111;
   margin-top: 0;
   margin-bottom: 0.8888889em;
-  color: #111827;
+  color: var(--strong);
 }
 
 .prose h2 {
@@ -79,7 +79,7 @@
   line-height: 1.3333333;
   margin-top: 1.5555556em;
   margin-bottom: 0.8888889em;
-  color: #1f2937;
+  color: var(--heading);
 }
 
 .prose h3 {
@@ -88,7 +88,7 @@
   line-height: 1.6;
   margin-top: 1.6em;
   margin-bottom: 0.6em;
-  color: #1f2937;
+  color: var(--heading);
 }
 
 .prose h4 {
@@ -97,7 +97,7 @@
   line-height: 1.5;
   margin-top: 1.5em;
   margin-bottom: 0.5em;
-  color: #374151;
+  color: var(--body-text);
 }
 
 .prose h5 {
@@ -106,7 +106,7 @@
   line-height: 1.5;
   margin-top: 1.5em;
   margin-bottom: 0.5em;
-  color: #374151;
+  color: var(--body-text);
 }
 
 .prose h6 {
@@ -115,7 +115,7 @@
   line-height: 1.5;
   margin-top: 1.5em;
   margin-bottom: 0.5em;
-  color: #374151;
+  color: var(--body-text);
 }
 
 .prose p {
@@ -125,23 +125,23 @@
 }
 
 .prose a {
-  color: #d4b200;
+  color: var(--accent);
   text-decoration: underline;
   font-weight: 500;
   transition: color 0.2s ease;
 }
 
 .prose a:hover {
-  color: #b89c00;
+  color: var(--accent-hover);
 }
 
 .prose strong {
-  color: #111827;
+  color: var(--strong);
   font-weight: 600;
 }
 
 .prose em {
-  color: #374151;
+  color: var(--body-text);
   font-style: italic;
 }
 
@@ -173,23 +173,23 @@
 .prose blockquote {
   font-weight: 500;
   font-style: italic;
-  color: #111827;
+  color: var(--strong);
   border-left-width: 4px;
-  border-left-color: #e5e7eb;
+  border-left-color: var(--border);
   quotes: "\201C""\201D""\2018""\2019";
   margin-top: 1.6em;
   margin-bottom: 1.6em;
   padding-left: 1em;
-  background-color: #f9fafb;
+  background-color: var(--subtle);
   padding: 1em;
   border-radius: 0 0.375rem 0.375rem 0;
 }
 
 .prose code {
-  color: #dc2626;
+  color: var(--error);
   font-weight: 600;
   font-size: 0.875em;
-  background-color: #f3f4f6;
+  background-color: var(--badge);
   padding: 0.125em 0.375em;
   border-radius: 0.25rem;
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
@@ -229,22 +229,22 @@
   font-size: 0.875em;
   line-height: 1.7142857;
   border-collapse: collapse;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border);
   border-radius: 0.375rem;
 }
 
 .prose thead {
-  color: #111827;
+  color: var(--strong);
   font-weight: 600;
   border-bottom-width: 1px;
   border-bottom-color: #d1d5db;
-  background-color: #f9fafb;
+  background-color: var(--subtle);
 }
 
 .prose thead th {
   vertical-align: bottom;
   padding: 0.5714286em 0.8571429em;
-  border-right: 1px solid #e5e7eb;
+  border-right: 1px solid var(--border);
 }
 
 .prose thead th:last-child {
@@ -253,12 +253,12 @@
 
 .prose tbody tr {
   border-bottom-width: 1px;
-  border-bottom-color: #e5e7eb;
+  border-bottom-color: var(--border);
   transition: background-color 0.2s ease;
 }
 
 .prose tbody tr:hover {
-  background-color: #f9fafb;
+  background-color: var(--subtle);
 }
 
 .prose tbody tr:last-child {
@@ -268,7 +268,7 @@
 .prose tbody td {
   vertical-align: top;
   padding: 0.5714286em 0.8571429em;
-  border-right: 1px solid #e5e7eb;
+  border-right: 1px solid var(--border);
 }
 
 .prose tbody td:last-child {
@@ -285,13 +285,20 @@
 }
 
 .prose hr {
-  border-color: #e5e7eb;
+  border-color: var(--border);
   border-top-width: 1px;
   margin-top: 3em;
   margin-bottom: 3em;
 }
 
 /* Responsive adjustments */
+@media (max-width: 768px) {
+  .prose img {
+    min-width: 0;
+    align-self: center;
+  }
+}
+
 @media (max-width: 640px) {
   .prose {
     font-size: 16px;
