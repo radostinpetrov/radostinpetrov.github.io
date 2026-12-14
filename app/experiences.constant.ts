@@ -1,5 +1,12 @@
 const experiences = [
         {
+            dateStart: new Date(2025, 10),
+            dateEnd: null,
+            name: "Software Engineer at Yotpo",
+            description: "After working in finance in London, I joined Yotpo's Platform team in Sofia. I helped build tools that let merchants manage several online stores with one AI assistant and review proposed changes before they go live.",
+            technologies: ["TypeScript", "AWS Lambda", "Auth0", "Java", "Kafka", "Aurora MySQL"]
+        },
+        {
             dateStart: new Date(2022, 8),
             dateEnd: new Date(2024, 11),
             name: "Full Stack Software Engineer",
